@@ -1,0 +1,13 @@
+node_modules/ 
+build/ 
+.env 
+.DS_Store 
+*.bin
+*.gguf
+*.safetensors
+*.pt
+*.pth
+*.onnx
+models/
+llm_models/
+*.model
