@@ -72,7 +72,95 @@ If you encounter the error "not connected to the server":
 - Node.js and npm for the React frontend  
 - GPU recommended for better performance (CUDA support)  
 - Sufficient RAM to load the language model (8GB+ recommended)  
+# Qwen Chat - A Chat Interface for Qwen 2.5-7B
 
-***
+Welcome to Qwen Chat! This project provides a simple, clean, and responsive user interface to interact with the Qwen 2.5-7B language model. It's built to be easy to set up and use, even for beginners.
 
-This matches your style and covers the added environment and model setup points. Let me know if you want it formatted as a single markdown file ready to paste!
+![Qwen Chat Screenshot](https://via.placeholder.com/800x450.png?text=Your+Chat+UI+Screenshot)
+*(Replace this with a screenshot of your application)*
+
+## ✨ Features
+
+- **Interactive Chat:** Real-time, responsive chat interface.
+- **Simple & Clean UI:** A minimal design focused on the conversation.
+- **Easy to Set Up:** Get the project running with just a few commands.
+- **Extensible:** Built with modern web technologies, making it easy to customize and add new features.
+
+## 🚀 Getting Started
+
+Follow these instructions to get a copy of the project up and running on your local machine for development and testing purposes.
+
+### Prerequisites
+
+You need to have [Node.js](https://nodejs.org/) (which includes npm) installed on your system. Version 18.x or higher is recommended.
+
+### Installation
+
+1.  **Clone the repository**
+
+    Open your terminal and clone the project to your local machine:
+
+    ```bash
+    git clone https://github.com/ahmedfateh29/grad-ai-chatbot
+    cd chat-ui
+    ```
+
+2.  **Install dependencies**
+
+    Install all the required npm packages. This might take a few minutes.
+
+    ```bash
+    npm install
+    ```
+
+3.  **Set up environment variables**
+
+    The application may need to connect to a backend or an API for the Qwen model. Create a `.env` file in the root of the project:
+
+    ```bash
+    touch .env
+    ```
+
+    Then, add the necessary configuration. For example:
+
+    ```env
+    # Example: The URL for your backend API that connects to the Qwen model
+    REACT_APP_API_URL=http://localhost:8000/api/chat
+    ```
+
+4.  **Run the application**
+
+    Start the development server:
+
+    ```bash
+    npm start
+    ```
+
+    This will open the application in your default web browser, usually at `http://localhost:3000`.
+
+## 🛠️ Tech Stack
+
+This project is built with a modern web stack, which likely includes:
+
+- **React:** A JavaScript library for building user interfaces.
+- **Node.js:** A JavaScript runtime for the backend/build process.
+- **CSS/Styling Library:** For styling the components.
+
+The build process and development environment are managed by tools that use libraries like:
+- **`chokidar`**: For watching file changes.
+- **`fast-glob`**: For finding files with glob patterns.
+- **`clean-css`** & **`csso`**: For optimizing CSS files.
+
+## 🤝 How to Contribute
+
+Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+
+1.  Fork the Project
+2.  Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3.  Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4.  Push to the Branch (`git push origin feature/AmazingFeature`)
+5.  Open a Pull Request
+
+## 📄 License
+
+This project is distributed under the MIT License. See the `LICENSE` file for more information.
