@@ -4,7 +4,6 @@
 # OS-generated files
 .DS_Store
 Thumbs.db
-
 # Editor directories and files
 .idea/
 .vscode/
@@ -12,7 +11,6 @@ Thumbs.db
 *.ntvs*
 *.njsproj
 *.sln
-
 # ===================================================================
 # Python / Conda
 # ===================================================================
@@ -21,16 +19,13 @@ __pycache__/
 *.pyc
 *.pyo
 *.pyd
-
 # Distribution / packaging
 .Python
 build/
 develop-eggs/
 dist/
-
 # Environment variables
 .env
-
 # ===================================================================
 # Project Specific
 # ===================================================================

@@ -1,9 +1,16 @@
+<<<<<<< HEAD
 # Dependencies
 # These are installed by 'npm install' and can be very large.
+=======
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+>>>>>>> 5f43be2033e8b4f83d87f49f09dbc6e630eb921f
 /node_modules
 /.pnp
 .pnp.js
 
+<<<<<<< HEAD
 # Testing
 # Test reports and coverage results.
 /coverage
@@ -19,12 +26,25 @@
 # Environment variables
 # These files contain secrets and machine-specific settings.
 .env
+=======
+# testing
+/coverage
+
+# production
+/build
+
+# misc
+.DS_Store
+>>>>>>> 5f43be2033e8b4f83d87f49f09dbc6e630eb921f
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
 
+<<<<<<< HEAD
 # Logs
+=======
+>>>>>>> 5f43be2033e8b4f83d87f49f09dbc6e630eb921f
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*

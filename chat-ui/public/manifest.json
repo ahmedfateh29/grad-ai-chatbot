@@ -1,15 +1,37 @@
 {
+<<<<<<< HEAD
   "short_name": "Qwen Chat",
   "name": "Qwen 2.5-7B Chat Interface",
+=======
+  "short_name": "React App",
+  "name": "Create React App Sample",
+>>>>>>> 5f43be2033e8b4f83d87f49f09dbc6e630eb921f
   "icons": [
     {
       "src": "favicon.ico",
       "sizes": "64x64 32x32 24x24 16x16",
       "type": "image/x-icon"
+<<<<<<< HEAD
+=======
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+>>>>>>> 5f43be2033e8b4f83d87f49f09dbc6e630eb921f
     }
   ],
   "start_url": ".",
   "display": "standalone",
   "theme_color": "#000000",
   "background_color": "#ffffff"
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> 5f43be2033e8b4f83d87f49f09dbc6e630eb921f
