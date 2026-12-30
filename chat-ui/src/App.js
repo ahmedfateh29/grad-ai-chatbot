@@ -39,7 +39,8 @@ function App() {
     try {
       // Call your backend API here
       const response = await axios.post('http://localhost:8080/chat', {
-        message: message
+        message: message,
+        history: messages.slice(1).filter(m => !m.isError).map(m => ({ role: m.sender, content: m.text }))
       });
 
       // Add assistant response
@@ -59,6 +60,7 @@ function App() {
         id: Date.now() + 1,
         sender: 'assistant',
         text: 'Sorry, I\'m having trouble connecting to the server. Please try again.',
+        isError: true,
         timestamp: new Date()
       };
 
