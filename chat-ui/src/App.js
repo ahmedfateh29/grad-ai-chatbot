@@ -4,15 +4,42 @@ import ChatMessage from './components/ChatMessage';
 import ChatInput from './components/ChatInput';
 import axios from 'axios';
 
-function App() {
-  const [messages, setMessages] = useState([
+const STORAGE_KEY = 'qwen-chats';
+
+const newChat = () => ({
+  id: Date.now(),
+  messages: [
     {
       id: 1,
       sender: 'assistant',
       text: 'Hello! I\'m your AI assistant. How can I help you today?',
       timestamp: new Date()
     }
-  ]);
+  ]
+});
+
+// Conversations are kept in this browser only.
+const loadChats = () => {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (Array.isArray(saved) && saved.length > 0) {
+      return saved.map(chat => ({
+        ...chat,
+        messages: chat.messages.map(m => ({ ...m, timestamp: new Date(m.timestamp) }))
+      }));
+    }
+  } catch (error) {
+    console.error('Could not read the saved chats:', error);
+  }
+  return [newChat()];
+};
+
+const titleOf = (chat) => chat.messages.find(m => m.sender === 'user')?.text || 'New chat';
+
+function App() {
+  const [chats, setChats] = useState(loadChats);
+  const [activeId, setActiveId] = useState(() => chats[0].id);
+  const messages = chats.find(chat => chat.id === activeId).messages;
   const [isLoading, setIsLoading] = useState(false);
   const messagesEndRef = useRef(null);
 
@@ -22,8 +49,19 @@ function App() {
 
   useEffect(scrollToBottom, [messages]);
 
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(chats));
+    } catch (error) {
+      console.error('Could not save the chats:', error);
+    }
+  }, [chats]);
+
   const handleSendMessage = async (message) => {
     if (!message.trim()) return;
+    // The answer belongs to this chat, even if another one is opened meanwhile.
+    const addMessage = (added) => setChats(prev => prev.map(chat =>
+      chat.id === activeId ? { ...chat, messages: [...chat.messages, added] } : chat));
 
     // Add user message
     const userMessage = {
@@ -33,7 +71,7 @@ function App() {
       timestamp: new Date()
     };
 
-    setMessages(prev => [...prev, userMessage]);
+    addMessage(userMessage);
     setIsLoading(true);
 
     try {
@@ -51,7 +89,7 @@ function App() {
         timestamp: new Date()
       };
 
-      setMessages(prev => [...prev, assistantMessage]);
+      addMessage(assistantMessage);
     } catch (error) {
       console.error('Error sending message:', error);
       
@@ -64,21 +102,25 @@ function App() {
         timestamp: new Date()
       };
 
-      setMessages(prev => [...prev, errorMessage]);
+      addMessage(errorMessage);
     } finally {
       setIsLoading(false);
     }
   };
 
   const handleNewChat = () => {
-    setMessages([
-      {
-        id: 1,
-        sender: 'assistant',
-        text: 'Hello! I\'m your AI assistant. How can I help you today?',
-        timestamp: new Date()
-      }
-    ]);
+    const unused = chats.find(chat => titleOf(chat) === 'New chat');
+    const chat = unused || newChat();
+    if (!unused) setChats(prev => [chat, ...prev]);
+    setActiveId(chat.id);
+  };
+
+  const handleDeleteChat = (chat) => {
+    if (!window.confirm(`Delete "${titleOf(chat)}"?`)) return;
+    const rest = chats.filter(c => c.id !== chat.id);
+    const remaining = rest.length > 0 ? rest : [newChat()];
+    setChats(remaining);
+    if (chat.id === activeId) setActiveId(remaining[0].id);
   };
 
   return (
@@ -86,13 +128,27 @@ function App() {
       {/* Sidebar */}
       <div className="sidebar">
         <div className="sidebar-header">
-          <button className="new-chat-btn" onClick={handleNewChat}>
+          <button className="new-chat-btn" onClick={handleNewChat} disabled={isLoading}>
             + New chat
           </button>
         </div>
         <div className="sidebar-content">
           <div className="chat-history">
-            <div className="chat-item active">Current Chat</div>
+            {chats.map((chat) => (
+              <div key={chat.id} className={`chat-item ${chat.id === activeId ? 'active' : ''}`}>
+                <button className="chat-title" onClick={() => setActiveId(chat.id)} disabled={isLoading}>
+                  {titleOf(chat)}
+                </button>
+                <button
+                  className="chat-delete"
+                  onClick={() => handleDeleteChat(chat)}
+                  disabled={isLoading}
+                  aria-label={`Delete ${titleOf(chat)}`}
+                >
+                  ×
+                </button>
+              </div>
+            ))}
           </div>
         </div>
       </div>

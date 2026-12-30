@@ -83,6 +83,6 @@ def chat(request: ChatRequest):
 
 
 if __name__ == "__main__":
-    print("Starting Qwen 2.5-7B ChatGPT Backend...")
+    print("Starting the Qwen 2.5-7B backend...")
     get_model()
     uvicorn.run(app, host="127.0.0.1", port=8080)

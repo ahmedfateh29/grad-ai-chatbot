@@ -14,7 +14,7 @@ const ChatMessage = ({ message }) => {
         {sender === 'user' ? '👤' : '🤖'}
       </div>
       <div className="message-content">
-        <div className="message-text">
+        <div className="message-text" dir="auto">
           {text}
         </div>
         <div className="message-timestamp">

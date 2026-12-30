@@ -4,6 +4,8 @@ A chat application using the Qwen 2.5-7B language model, with a React frontend a
 
 The model runs on your own computer, answers in English and Arabic, and remembers the current conversation (the oldest messages are dropped when it grows long).
 
+Past chats are listed in the sidebar, where you can reopen or delete them. They are stored in your browser only.
+
 ## Project Structure
 
 ```

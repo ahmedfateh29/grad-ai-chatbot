@@ -12,7 +12,7 @@ const ChatInput = ({ onSendMessage, isLoading }) => {
   };
 
   const handleKeyPress = (e) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
       e.preventDefault();
       handleSubmit(e);
     }
@@ -25,8 +25,10 @@ const ChatInput = ({ onSendMessage, isLoading }) => {
           <textarea
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
-            onKeyPress={handleKeyPress}
-            placeholder="Message ChatGPT..."
+            onKeyDown={handleKeyPress}
+            maxLength={2000}
+            dir="auto"
+            placeholder="Type a message..."
             className="chat-input"
             disabled={isLoading}
             rows="1"
